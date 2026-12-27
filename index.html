@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f4f7">
+  <title>土耳其语 A1 点读 · Yedi İklim</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 15px/1.5 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+      color: #202635;
+      background: #f1f2f5;
+      --ink: #202635;
+      --muted: #555f72;
+      --line: #dfe3eb;
+      --accent: #3046b4;
+      --accent-soft: #edf0ff;
+      --dock-height: 87px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding: 82px 0 calc(var(--dock-height) + 24px); }
+    body { margin: 0; }
+    button, select, input { font: inherit; color: inherit; }
+    button, select {
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      min-height: 36px;
+      padding: 4px 10px;
+      white-space: nowrap;
+    }
+    button { cursor: pointer; }
+    button:hover:not(:disabled), select:hover { background: #edf0f5; }
+    button[aria-pressed="true"], button[aria-expanded="true"] { color: var(--accent); background: var(--accent-soft); }
+    button:disabled { opacity: .44; cursor: default; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .top {
+      position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between;
+      min-height: 61px; gap: 12px; padding: 8px clamp(13px, 3vw, 36px);
+      background: #f9fafc; border-bottom: 1px solid var(--line);
+    }
+    .identity, .top-actions, .group { display: flex; gap: 6px; align-items: center; min-width: 0; }
+    .identity { gap: 11px; }
+    .book-mark {
+      display: grid; place-items: center; flex: none; width: 32px; height: 32px;
+      background: #26399c; color: #fff; border-radius: 9px; font-size: 11px; font-weight: 750; letter-spacing: .02em;
+    }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: .94rem; font-weight: 700; }
+    .book-name { color: var(--muted); font-size: .74rem; }
+    .top-actions button { color: var(--muted); font-size: .82rem; }
+    .workspace { min-height: calc(100svh - 61px); padding: 28px 18px calc(var(--dock-height) + 34px); }
+    .page {
+      position: relative; width: min(100%, 720px); margin: auto; background: white;
+      border-radius: 3px; box-shadow: 0 1px 2px #1b263922, 0 12px 38px #1b263914;
+    }
+    .workspace.fit .page { width: min(100%, 720px, max(265px, calc((100svh - 171px) * .70))); }
+    .page img { display: block; width: 100%; height: auto; aspect-ratio: auto 609 / 870; border-radius: inherit; }
+    .hotspots { position: absolute; inset: 0; pointer-events: none; }
+    .page[aria-busy="true"] .hotspots { visibility: hidden; }
+    .hotspots button {
+      position: absolute; min-height: 0; padding: 0; background: transparent;
+      border-radius: 3px; pointer-events: auto; touch-action: manipulation;
+    }
+    .hotspots.show-hotspots button { box-shadow: inset 0 -1px #3d55bc7a; }
+    .hotspots button:hover, .hotspots button[aria-pressed="true"] {
+      border-color: #4357cc; background: #5268e637;
+    }
+    .hotspots button[aria-pressed="true"] { box-shadow: 0 0 0 2px #8192f52e; }
+    .hotspots button[data-playing="true"] { background: #425be052; border-color: #263baa; }
+    .hotspots button:focus-visible { outline-offset: 0; }
+    .control-stack {
+      position: fixed; z-index: 3; inset: auto 0 0; padding: 0 12px max(12px, env(safe-area-inset-bottom));
+      pointer-events: none;
+    }
+    .dock, .context, .panel, .notice { pointer-events: auto; }
+    .dock, .context, .panel {
+      width: min(100%, 820px); margin-inline: auto;
+      border: 1px solid var(--line); border-radius: 15px; background: #fff;
+      box-shadow: 0 5px 26px #1e2a4522;
+    }
+    .dock {
+      position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      padding: 9px 11px; gap: 8px; overflow: hidden;
+    }
+    .dock .tools { justify-content: flex-end; }
+    .divider { flex: none; width: 1px; height: 22px; background: var(--line); margin-inline: 3px; }
+    .icon { min-width: 35px; padding-inline: 6px; font-size: 18px; }
+    .page-field { display: flex; align-items: center; gap: 2px; color: var(--muted); font-size: .83rem; white-space: nowrap; }
+    #page {
+      width: 2.55rem; border: 1px solid transparent; border-radius: 6px; padding: 3px 2px;
+      background: #f1f3f7; text-align: center; color: var(--ink); appearance: textfield;
+      font: 650 .9rem "Segoe UI", system-ui, sans-serif; font-variant-numeric: tabular-nums;
+    }
+    #page::-webkit-inner-spin-button, #page::-webkit-outer-spin-button { appearance: none; }
+    .play {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 90px;
+      padding-inline: 12px; background: #3046b4; color: white; font-weight: 640;
+    }
+    .play:hover:not(:disabled) { background: #253995; }
+    .play-icon { font-size: .88rem; }
+    select { background: #f5f6fa; font-size: .83rem; }
+    .progress { position: absolute; top: 0; height: 2px; left: 0; width: 0; background: #5268dd; pointer-events: none; }
+    .context { padding: 11px 13px; margin-bottom: 7px; }
+    .context-header { display: flex; align-items: center; gap: 9px; justify-content: space-between; }
+    #selection {
+      min-width: 0; overflow: auto; max-height: 4.5em; font-size: 1.05rem;
+      font-weight: 620; letter-spacing: .007em; overflow-wrap: anywhere;
+    }
+    #translation { margin-top: 6px; color: #3b465b; font-size: .92rem; overflow-wrap: anywhere; max-height: 22svh; overflow: auto; }
+    .context-actions button { font-size: .81rem; min-height: 32px; padding-inline: 6px; }
+    .words { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 7px; max-height: 14svh; overflow: auto; }
+    .words:empty { display: none; }
+    .words button { min-height: 28px; padding: 2px 8px; border: 1px solid var(--line); font-size: .84rem; }
+    .notice {
+      width: max-content; max-width: 100%; margin: 0 auto 7px; background: #303a52; color: white;
+      padding: 6px 12px; font-size: .82rem; border-radius: 8px; overflow-wrap: anywhere;
+    }
+    .panel {
+      width: min(100%, 820px); max-height: min(49svh, 440px); overflow: auto; padding: 13px 16px;
+      margin-bottom: 8px; overscroll-behavior: contain;
+    }
+    .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    h2 { font-size: 1rem; }
+    .panel p + p, .panel label, .panel audio { margin-top: 9px; }
+    .panel label, .panel input[type=file] { display: block; max-width: 100%; }
+    .panel audio { width: 100%; height: 40px; }
+    .meta { font-size: .83rem; color: var(--muted); }
+    #transcript { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+    #cards details { border-bottom: 1px solid var(--line); padding: 8px 0; }
+    #cards summary { cursor: pointer; }
+    .shortcuts { display: grid; grid-template-columns: auto 1fr; gap: 5px 15px; margin: 8px 0; }
+    .shortcuts dd { margin: 0; color: #394258; }
+    kbd {
+      border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px;
+      padding: 1px 5px; background: #f5f6fa; font: .8rem "Segoe UI", sans-serif;
+    }
+    @media (max-width: 620px) {
+      .top { min-height: 53px; }
+      .identity { gap: 7px; }
+      .top-actions { gap: 1px; }
+      .top-actions button { font-size: .75rem; padding-inline: 6px; }
+      .workspace { padding: 14px 9px calc(var(--dock-height) + 20px); }
+      .control-stack { padding-inline: 6px; padding-bottom: max(6px, env(safe-area-inset-bottom)); }
+      .dock { grid-template-columns: 1fr auto; padding: 6px 8px; gap: 4px; }
+      .dock .group { gap: 3px; }
+      .dock .icon { min-width: 29px; padding-inline: 4px; }
+      .dock .play { min-width: 74px; padding-inline: 8px; }
+      .dock select { max-width: 59px; padding-inline: 6px 3px; }
+      .page-field { font-size: .77rem; }
+      #page { width: 2.15rem; }
+      .dock .tools { grid-column: 1 / -1; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 3px; }
+      .dock .tools button { flex: 1; }
+      .dock .center { justify-content: flex-end; }
+      .dock .divider { display: none; }
+      .context { padding: 8px; }
+      .context-header { align-items: flex-start; }
+      #selection { font-size: .94rem; }
+    }
+    @media (max-width: 360px) {
+      .top-actions button { padding-inline: 4px; }
+      .book-mark { display: none; }
+      .dock .play { min-width: 65px; }
+    }
+  </style>
+</head>
+<body><div id="gate" style="position:fixed;inset:0;display:grid;place-content:center;background:#f8f6f1;z-index:99999;text-align:center;padding:24px"><h2>Türkçe · A1</h2><p id="status">正在打开教材…</p></div>
+  <header class="top">
+    <div class="identity">
+      <span class="book-mark" aria-hidden="true">A1</span>
+      <div><h1>土耳其语点读</h1><p class="book-name" lang="tr">Yedi İklim Türkçe</p></div>
+    </div>
+    <div class="top-actions">
+      <button id="zoom" type="button" aria-pressed="false">适合整页</button>
+      <button id="show" type="button" aria-pressed="true">点读标记</button>
+      <button id="help" type="button" aria-controls="panel-shortcuts" aria-expanded="false" title="快捷键 (?)">快捷键</button>
+    </div>
+  </header>
+  <main id="workspace" class="workspace" aria-label="教材">
+    <div id="sheet" class="page">
+      <img id="scan" alt="">
+      <div id="hotspots" class="hotspots show-hotspots" aria-label="本页点读词句"></div>
+    </div>
+  </main>
+  <footer id="controls" class="control-stack" aria-label="阅读与播放控制">
+    <section id="panel-shortcuts" class="panel" aria-labelledby="heading-shortcuts" hidden>
+      <div class="panel-header"><h2 id="heading-shortcuts">键盘快捷键</h2><button type="button" data-close aria-label="关闭快捷键">×</button></div>
+      <dl class="shortcuts">
+        <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>上一页 / 下一页</dd>
+        <dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>上一条 / 下一条词句</dd>
+        <dt><kbd>空格</kbd></dt><dd>播放或暂停</dd>
+        <dt><kbd>R</kbd></dt><dd>从头重听</dd>
+        <dt><kbd>T</kbd></dt><dd>显示或隐藏中文</dd>
+        <dt><kbd>S</kbd></dt><dd>收藏或取消收藏</dd>
+        <dt><kbd>G</kbd></dt><dd>输入页码后按回车</dd>
+        <dt><kbd>Esc</kbd></dt><dd>关闭展开内容</dd>
+      </dl>
+    </section>
+    <section id="official" class="panel" aria-labelledby="heading-recording" hidden>
+      <div class="panel-header"><h2 id="heading-recording">教材录音</h2><button type="button" data-close aria-label="关闭录音">×</button></div>
+      <p id="track"></p>
+      <audio id="audio" preload="none" controls hidden></audio>
+      <details>
+        <summary>打开其他录音</summary>
+        <label for="audio-file">选择本地音频</label>
+        <input id="audio-file" type="file" accept="audio/*,.mp3,.m4a,.wav">
+        <p><a href="https://yee.org.tr/en/yayinlar/yedi-iklim-turkce-a1-ders-kitabi" target="_blank" rel="noopener">出版社音频列表</a></p>
+      </details>
+    </section>
+    <section id="panel-favorites" class="panel" aria-labelledby="heading-favorites" hidden>
+      <div class="panel-header"><h2 id="heading-favorites">复习收藏</h2><button type="button" data-close aria-label="关闭收藏">×</button></div>
+      <p id="empty-favorites" class="meta">选中词句后，按 S 或点「收藏」。</p>
+      <div id="cards"></div>
+    </section>
+    <section id="panel-text" class="panel" aria-labelledby="heading-text" hidden>
+      <div class="panel-header"><h2 id="heading-text">本页文本</h2><button type="button" data-close aria-label="关闭文本">×</button></div>
+      <p id="coverage" class="meta"></p>
+      <pre id="transcript" lang="tr"></pre>
+    </section>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <section id="context" class="context" aria-label="当前词句" hidden>
+      <div class="context-header">
+        <p id="selection" lang="tr" aria-live="polite"></p>
+        <div class="group context-actions">
+          <button id="meaning" type="button" aria-controls="translation words" aria-expanded="false">中文</button>
+          <button id="save" type="button" aria-pressed="false">收藏</button>
+        </div>
+      </div>
+      <p id="translation" hidden></p>
+      <div id="words" class="words" aria-label="逐词发音" hidden></div>
+    </section>
+    <nav class="dock" aria-label="翻页与播放">
+      <div id="progress" class="progress" aria-hidden="true"></div>
+      <div class="group">
+        <button id="prev" class="icon" type="button" aria-label="上一页" title="上一页 (←)">‹</button>
+        <form id="page-form" class="page-field">
+          <label class="sr-only" for="page">页码</label>
+          <input id="page" type="number" inputmode="numeric" enterkeyhint="go" min="1" step="1" required><span id="total"></span>
+        </form>
+        <button id="next" class="icon" type="button" aria-label="下一页" title="下一页 (→)">›</button>
+      </div>
+      <div class="group center">
+        <button id="play" class="play" type="button" title="播放或暂停 (空格)"><span id="play-icon" class="play-icon" aria-hidden="true">▶</span><span id="play-label">播放</span></button>
+        <button id="replay" class="icon" type="button" aria-label="从头重听" title="从头重听 (R)">↻</button>
+        <div class="divider" aria-hidden="true"></div>
+        <label class="sr-only" for="speed">播放速度</label>
+        <select id="speed"><option value="1">1×</option><option value="0.8">0.8×</option><option value="0.65">0.65×</option></select>
+      </div>
+      <div class="group tools">
+        <button id="recordings" type="button" aria-controls="official" aria-expanded="false">录音</button>
+        <button id="favorites" type="button" aria-controls="panel-favorites" aria-expanded="false">收藏<span id="count"></span></button>
+        <button id="text-view" type="button" aria-controls="panel-text" aria-expanded="false">文本</button>
+      </div>
+    </nav>
+  </footer>
+  <script>(async()=>{
+ const status=document.getElementById('status');
+ const token=location.hash.slice(1);
+ if(!/^[a-zA-Z0-9_-]{43}$/.test(token)){
+   status.textContent='教材已锁定，请用完整的个人点读链接打开。';
+   return;
+ }
+ try{
+   const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(token.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+   async function load(id){
+     const res=await fetch(id.slice(0,2)+'/'+id.slice(2)+'.bin');
+     if(!res.ok)throw Error('Network');
+     const data=new Uint8Array(await res.arrayBuffer());
+     return crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12),additionalData:new TextEncoder().encode(id)},key,data.subarray(12));
+   }
+   const raw=await load('653a4fc4ca5dd4861d725cdb3ebe1065c2ce1658');
+   const {assets,book,reader}=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+   window.book=book;
+   window.media=async file=>new Blob([await load(assets[file])],{type:file.endsWith('.jpg')?'image/jpeg':file.endsWith('.wav')?'audio/wav':'audio/mpeg'});
+   const script=document.createElement('script');
+   script.textContent=reader;
+   document.body.append(script);
+   document.getElementById('gate').remove();
+ }catch{status.textContent='未能解锁。请检查个人链接和网络，使用新版浏览器刷新重试。'}
+})();
+</script></body>
+</html>
